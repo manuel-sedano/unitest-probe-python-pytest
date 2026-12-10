@@ -26,3 +26,13 @@ class TaskService:
                 item.completed = True
                 return item
         raise KeyError(task_id)
+
+    def update_title(self, task_id: str, title: str) -> TaskItem:
+        if not title.strip():
+            raise ValueError("Task title cannot be blank")
+
+        for item in self._items:
+            if item.id == task_id:
+                item.title = title
+                return item
+        raise KeyError(task_id)

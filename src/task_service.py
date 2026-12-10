@@ -2,11 +2,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 import uuid
 
+
 @dataclass
 class TaskItem:
     id: str
     title: str
     completed: bool = False
+
 
 class TaskService:
     def __init__(self) -> None:
@@ -24,5 +26,15 @@ class TaskService:
         for item in self._items:
             if item.id == task_id:
                 item.completed = True
+                return item
+        raise KeyError(task_id)
+
+    def updateTitle(self, task_id: str, title: str) -> TaskItem:
+        if not title.strip():
+            raise ValueError("title must not be blank")
+
+        for item in self._items:
+            if item.id == task_id:
+                item.title = title
                 return item
         raise KeyError(task_id)

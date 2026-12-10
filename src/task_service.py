@@ -13,6 +13,8 @@ class TaskService:
         self._items: list[TaskItem] = []
 
     def add(self, title: str) -> TaskItem:
+        if not title or not title.strip():
+            raise ValueError("title must not be blank")
         item = TaskItem(id=str(uuid.uuid4()), title=title)
         self._items.append(item)
         return item

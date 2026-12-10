@@ -35,9 +35,10 @@ class TaskService:
         item.title = title
         return item
 
-    def delete(self, task_id: str) -> None:
+    def delete(self, task_id: str) -> TaskItem:
         item = self._find(task_id)
         self._items.remove(item)
+        return item
 
     def _find(self, task_id: str) -> TaskItem:
         for item in self._items:
@@ -47,5 +48,5 @@ class TaskService:
 
     @staticmethod
     def _validate_title(title: str) -> None:
-        if not title.strip():
+        if not title or title.isspace():
             raise ValueError("Task title must not be blank")

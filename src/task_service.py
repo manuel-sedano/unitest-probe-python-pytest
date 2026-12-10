@@ -26,3 +26,10 @@ class TaskService:
                 item.completed = True
                 return item
         raise KeyError(task_id)
+
+    def delete(self, task_id: str) -> None:
+        for index, item in enumerate(self._items):
+            if item.id == task_id:
+                del self._items[index]
+                return
+        raise KeyError(task_id)
